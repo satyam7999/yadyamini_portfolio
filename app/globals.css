@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-serif-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-ember-deep: #9A2A08;
+  --color-ember-vivid: #EA580C;
+  --color-ember-amber: #F59E0B;
+  --color-alabaster: #FAF7F2;
+  --color-obsidian: #14110F;
+  --color-charcoal: #27221E;
+  --color-slate-warm: #6B625B;
+  --color-sand-subtle: #E7E0D8;
+}
+
+:root {
+  --bg-alabaster: #FAF7F2;
+  --bg-white: #FFFFFF;
+  --bg-obsidian: #14110F;
+  --bg-charcoal: #27221E;
+  --accent-ember: #EA580C;
+  --accent-sienna: #9A2A08;
+  --accent-amber: #F59E0B;
+  --text-slate: #6B625B;
+  --border-sand: #E7E0D8;
+}
+
+html {
+  background-color: #FAF7F2;
+  color: #14110F;
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: #FAF7F2;
+  color: #14110F;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-anton), "Anton", Impact, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing live indicator */
+@keyframes ember-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55);
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.9;
+    box-shadow: 0 0 0 8px rgba(234, 88, 12, 0);
+  }
+}
+
+.animate-ember-pulse {
+  animation: ember-pulse 2.2s ease-in-out infinite;
+}
+
+/* Slow luxury conic-gradient shimmer for hero arch border */
+@keyframes arch-shimmer-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-arch-shimmer {
+  animation: arch-shimmer-spin 8s linear infinite;
+}
+
+/* Custom subtle grain texture overlay for editorial depth */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6CEC4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #EA580C;
+}
